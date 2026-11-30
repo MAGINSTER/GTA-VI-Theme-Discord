@@ -20,7 +20,6 @@ jobs:
       BITBUCKET_TOKEN: ${{ secrets.BITBUCKET_TOKEN }}
       CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
       GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
-      MOSHUB_TOKEN: ${{ secrets.MOSHUB_TOKEN }}
     steps:
       - name: Checkout destination
         uses: actions/checkout@v4
@@ -34,9 +33,9 @@ jobs:
 
       - name: Synchronize files
         run: |
-          rsync -a --delete \
-            --exclude='/.git/' \
-            --exclude='/.github/' \
+          rsync -a --delete \\
+            --exclude='/.git/' \\
+            --exclude='/.github/' \\
             /tmp/upstream/ ./
 
       - name: Commit and push changes
@@ -69,17 +68,6 @@ jobs:
         run: |
           git remote add gitea "https://MAGINSTER:${GITEA_TOKEN}@gitea.com/MAGINSTER/GTA-VI-Theme-Discord.git"
           git push --force gitea HEAD:main
-
-      - name: Push synchronized commit to MosHub
-        if: ${{ env.MOSHUB_TOKEN != '' }}
-        run: |
-          git remote add moshub "https://MAGINSTER:${MOSHUB_TOKEN}@hub.mos.ru/MAGINSTER/GTA-VI-Theme-Discord.git"
-          git push --force moshub HEAD:main
-
-      - name: Explain missing MosHub token
-        if: ${{ env.MOSHUB_TOKEN == '' }}
-        run: |
-          echo "MosHub push skipped: add MOSHUB_TOKEN in repository Actions secrets."
 
       - name: Explain missing Gitea token
         if: ${{ env.GITEA_TOKEN == '' }}
