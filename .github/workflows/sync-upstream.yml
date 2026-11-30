@@ -36,7 +36,7 @@ jobs:
         run: |
           rsync -a --delete \
             --exclude='/.git/' \
-            --exclude='/.github/workflows/sync-upstream.yml' \
+            --exclude='/.github/' \
             /tmp/upstream/ ./
 
       - name: Commit and push changes
@@ -56,25 +56,25 @@ jobs:
         if: ${{ env.BITBUCKET_TOKEN != '' }}
         run: |
           git remote add bitbucket "https://x-token-auth:${BITBUCKET_TOKEN}@bitbucket.org/maginster/gta-vi-theme-discord.git"
-          git push bitbucket HEAD:main
+          git push --force bitbucket HEAD:main
 
       - name: Push synchronized commit to Codeberg
         if: ${{ env.CODEBERG_TOKEN != '' }}
         run: |
           git remote add codeberg "https://MAGINSTER:${CODEBERG_TOKEN}@codeberg.org/MAGINSTER/GTA-VI-Themes-Discord.git"
-          git push codeberg HEAD:main
+          git push --force codeberg HEAD:main
 
       - name: Push synchronized commit to Gitea
         if: ${{ env.GITEA_TOKEN != '' }}
         run: |
           git remote add gitea "https://MAGINSTER:${GITEA_TOKEN}@gitea.com/MAGINSTER/GTA-VI-Theme-Discord.git"
-          git push gitea HEAD:main
+          git push --force gitea HEAD:main
 
       - name: Push synchronized commit to MosHub
         if: ${{ env.MOSHUB_TOKEN != '' }}
         run: |
           git remote add moshub "https://oauth2:${MOSHUB_TOKEN}@hub.mos.ru/MAGINSTER/GTA-VI-Theme-Discord.git"
-          git push moshub HEAD:main
+          git push --force moshub HEAD:main
 
       - name: Explain missing MosHub token
         if: ${{ env.MOSHUB_TOKEN == '' }}
