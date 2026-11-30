@@ -73,7 +73,7 @@ jobs:
       - name: Push synchronized commit to MosHub
         if: ${{ env.MOSHUB_TOKEN != '' }}
         run: |
-          git remote add moshub "https://oauth2:${MOSHUB_TOKEN}@hub.mos.ru/MAGINSTER/GTA-VI-Theme-Discord.git"
+          git remote add moshub "https://MAGINSTER:${MOSHUB_TOKEN}@hub.mos.ru/MAGINSTER/GTA-VI-Theme-Discord.git"
           git push --force moshub HEAD:main
 
       - name: Explain missing MosHub token
