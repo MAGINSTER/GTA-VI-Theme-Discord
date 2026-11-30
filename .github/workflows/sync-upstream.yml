@@ -33,10 +33,7 @@ jobs:
 
       - name: Synchronize files
         run: |
-          rsync -a --delete \\
-            --exclude='/.git/' \\
-            --exclude='/.github/' \\
-            /tmp/upstream/ ./
+          rsync -a --delete --exclude='/.git/' --exclude='/.github/' /tmp/upstream/ ./
 
       - name: Commit and push changes
         run: |
