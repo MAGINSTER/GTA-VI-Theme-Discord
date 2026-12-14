@@ -6,10 +6,13 @@ __HEADER_BLOCK__
  * ============================================================================ */
 
 :root {
+    /* User Customization (override in BetterDiscord/Vencord QuickCSS if desired) */
+    --vice-city-gradient-opacity: 0.8; /* 0.6 = brighter/more vibrant, 0.8 = official Vice City, 0.95 = darker */
+
     --custom-theme-background: linear-gradient(135deg, #4645ff 0%, #af01f3 33.33%, #ff6698 66.67%, #f89a03 100%);
     --custom-theme-primary-color: #4645ff;
     --custom-theme-secondary-color: #f89a03;
-    --custom-background-gradient-opacity-multiplier: 0.8;
+    --custom-background-gradient-opacity-multiplier: var(--vice-city-gradient-opacity, 0.8);
 
     --custom-theme-base-color-amount: 50% !important;
     --custom-theme-text-color-amount: 38% !important;
@@ -139,7 +142,8 @@ html.theme-light,
 :is(.tooltip_3_v8qp, [class^="tooltip_"], [class*=" tooltip_"]) {
     border: 1px solid var(--border-strong);
 }
-.menu_M3qk4j {
+.menu_M3qk4j,
+[role="menu"]:is([class^="menu_"], [class*=" menu_"]) {
     border: 1px solid var(--border-strong);
 }
 
@@ -147,7 +151,7 @@ html.theme-light,
 :is(.childWrapperNoHoverBg_JJ-hgR, [class^="childWrapperNoHoverBg_"], [class*=" childWrapperNoHoverBg_"]) {
     background-color: var(--background-mod-strong);
 }
-.circleIconButton_g8YUxD {
+:is(.circleIconButton_g8YUxD, [class^="circleIconButton_"], [class*=" circleIconButton_"]) {
     background-color: var(--background-mod-strong);
 }
 :is(.folderPreviewWrapper_RTMSuZ, [class^="folderPreviewWrapper_"], [class*=" folderPreviewWrapper_"]) {
@@ -164,8 +168,14 @@ html.theme-light,
 }
 
 /* Header bar, title bar & sidebar */
-.children_ybUK7Z::after {
+:is(.children_ybUK7Z, [class*="upperContainer_"] [class^="children_"], [class*="upperContainer_"] [class*=" children_"])::after {
     content: unset;
+}
+.theme-light :is(.title_z_gUBg, [class*="chat_"] > section[class^="title_"], [class*="chat_"] > section[class*=" title_"]) {
+    --background-gradient-lowest: var(--background-gradient-chat);
+}
+.searchBar_u88IQl {
+    border-bottom: 1px solid var(--app-frame-border);
 }
 :is(.withBackgroundOverride_gnMEnp, [class^="withBackgroundOverride_"], [class*=" withBackgroundOverride_"]) {
     background: var(--background-gradient-app-frame, var(--background-base-lowest));
@@ -190,7 +200,7 @@ html.theme-light,
 .theme-light :is(.themedSearchBarMobile_u88IQl, [class^="themedSearchBarMobile_"], [class*=" themedSearchBarMobile_"]) {
     background: var(--background-gradient-lower, var(--background-base-lower));
 }
-.sidebar_pog62O::after {
+:is(.sidebar_pog62O, nav[class^="sidebar_"], nav[class*=" sidebar_"], div[class^="sidebar_"], div[class*=" sidebar_"])::after {
     display: none;
 }
 :is(.panels_pog62O, [class^="panels_"], [class*=" panels_"]) {
@@ -223,19 +233,34 @@ html.theme-light,
 .theme-dark:not(#_):not(.theme-light) :is(.scheduledMessageBar_u2vyAM, [class^="scheduledMessageBar_"], [class*=" scheduledMessageBar_"]) {
     background: var(--background-gradient-lowest, var(--background-base-lower));
 }
-.theme-dark:not(#_):not(.theme-light) .placeholder_SHcSVi {
+.theme-dark:not(#_):not(.theme-light) :is(.placeholder_SHcSVi, [class*="channelTextArea_"] [class^="placeholder_"], [class*="channelTextArea_"] [class*=" placeholder_"]) {
     color: color-mix(in oklab, var(--text-default) 40%, transparent);
 }
 .theme-light :is(.scheduledMessageBar_u2vyAM, [class^="scheduledMessageBar_"], [class*=" scheduledMessageBar_"]) {
     background: var(--background-gradient-lower, var(--background-base-lower));
 }
-:is(.formWithLoadedChatInput_z_gUBg, [class^="formWithLoadedChatInput_"], [class*=" formWithLoadedChatInput_"])::before {
-    content: unset;
+/* Remove Discord's dark/light bottom chat gradient fade above the message box and behind the typing/slowmode bar */
+:is(.formWithLoadedChatInput_z_gUBg, [class^="formWithLoadedChatInput_"], [class*=" formWithLoadedChatInput_"], [class^="form_"], [class*=" form_"])::before,
+:is(.formWithLoadedChatInput_z_gUBg, [class^="formWithLoadedChatInput_"], [class*=" formWithLoadedChatInput_"], [class^="form_"], [class*=" form_"])::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+}
+:is([class^="chatGradient_"], [class*=" chatGradient_"], [class^="chatGradientBase_"], [class*=" chatGradientBase_"], [class^="typingGradientAtBottom_"], [class*=" typingGradientAtBottom_"], [class^="typingGradientNotAtBottom_"], [class*=" typingGradientNotAtBottom_"]) {
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+form:is([class^="form_"], [class*=" form_"]),
+:is([class^="channelBottomBarArea_"], [class*=" channelBottomBarArea_"]),
+:is([class^="typing_"], [class*=" typing_"]) {
+    background: transparent !important;
+    background-color: transparent !important;
 }
 :is(.markup_ku1OHH, [class^="markup_"], [class*=" markup_"]) code {
     background: color-mix(in oklab, var(--background-code) 95%, var(--white));
 }
-.divider_4TfzT5 {
+:is(.divider_4TfzT5, [class*="scrollerInner_"] [class^="divider_"], [class*="scrollerInner_"] [class*=" divider_"]) {
     border-top-color: var(--border-strong);
 }
 :is(.isUnread_4TfzT5, [class^="isUnread_"], [class*=" isUnread_"]) {
@@ -257,18 +282,18 @@ html.theme-light,
 }
 
 /* Reactions */
-.reaction_MmKct8 {
+:is(.reaction_MmKct8, [class^="reaction_"], [class*=" reaction_"]) {
     background-color: var(--background-mod-subtle);
     border-color: var(--border-strong);
 }
-.reaction_MmKct8.reactionMe_MmKct8 {
+:is(.reaction_MmKct8, [class^="reaction_"], [class*=" reaction_"]):is(.reactionMe_MmKct8, [class^="reactionMe_"], [class*=" reactionMe_"]) {
     background-color: hsla(var(--brand-500-hsl) / .15);
     border-color: var(--brand-500);
 }
-.reaction_MmKct8.reactionMe_MmKct8 .reactionCount_MmKct8 {
+:is(.reaction_MmKct8, [class^="reaction_"], [class*=" reaction_"]):is(.reactionMe_MmKct8, [class^="reactionMe_"], [class*=" reactionMe_"]) :is(.reactionCount_MmKct8, [class^="reactionCount_"], [class*=" reactionCount_"]) {
     color: var(--text-brand);
 }
-.reactionBtn_MmKct8 {
+:is(.reactionBtn_MmKct8, [class^="reactionBtn_"], [class*=" reactionBtn_"]) {
     background-color: var(--background-mod-subtle);
     border-color: var(--border-strong);
 }
@@ -305,9 +330,9 @@ html.theme-light,
 .container_g2fiji {
     background-color: var(--background-mod-subtle);
 }
-.skeletonMessage_tJSWzx,
+:is(.skeletonMessage_tJSWzx, [class^="skeletonMessage_"], [class*=" skeletonMessage_"]),
 .bodyTint_zBOVVJ,
-.topicJumpedContainer_E31ytM {
+:is(.topicJumpedContainer_E31ytM, [class^="topicJumpedContainer_"], [class*=" topicJumpedContainer_"]) {
     background: var(--background-mod-subtle);
 }
 .root_tNLPJr {
@@ -338,10 +363,10 @@ html.theme-light,
 .topicItemJumped_E31ytM.topicItemActive_E31ytM .topicJumpedContainerFocused_E31ytM {
     background: var(--background-mod-normal);
 }
-.previewWindow_PMtXxb {
+:is(.previewWindow_PMtXxb, [class^="previewWindow_"], [class*=" previewWindow_"]) {
     background: var(--background-gradient-chat, var(--background-surface-higher));
 }
-.previewWindow_PMtXxb::before {
+:is(.previewWindow_PMtXxb, [class^="previewWindow_"], [class*=" previewWindow_"])::before {
     background: var(--background-mod-subtle);
     border-radius: inherit;
     content: "";
@@ -349,7 +374,7 @@ html.theme-light,
     pointer-events: none;
     position: absolute;
 }
-.previewWindowFocused_PMtXxb::before {
+:is(.previewWindowFocused_PMtXxb, [class^="previewWindowFocused_"], [class*=" previewWindowFocused_"])::before {
     background: var(--background-mod-normal);
 }
 .containerFocused_nVRdhK .messageMask_nVRdhK {
@@ -446,11 +471,11 @@ html.theme-light,
     border-color: var(--border-subtle);
 }
 
-:is(html.theme-dark, html.theme-darker, html.theme-midnight, .theme-dark, .theme-darker, .theme-midnight):not(#_):not(.theme-light) :is(.sortDropdown_BkGrJJ, .tagsButton_BkGrJJ, .isOpen_SOY5H6, .isOpen_x1LvFB) {
+:is(html.theme-dark, html.theme-darker, html.theme-midnight, .theme-dark, .theme-darker, .theme-midnight):not(#_):not(.theme-light) :is(.sortDropdown_BkGrJJ, .tagsButton_BkGrJJ, [class^="sortDropdown_"], [class*=" sortDropdown_"], [class^="tagsButton_"], [class*=" tagsButton_"], .isOpen_SOY5H6, .isOpen_x1LvFB) {
     background: var(--background-gradient-high, var(--background-surface-high)) !important;
 }
 
-:is(html.theme-dark, html.theme-darker, html.theme-midnight, .theme-dark, .theme-darker, .theme-midnight):not(#_):not(.theme-light) :is(.sortDropdown_BkGrJJ, .tagsButton_BkGrJJ):hover {
+:is(html.theme-dark, html.theme-darker, html.theme-midnight, .theme-dark, .theme-darker, .theme-midnight):not(#_):not(.theme-light) :is(.sortDropdown_BkGrJJ, .tagsButton_BkGrJJ, [class^="sortDropdown_"], [class*=" sortDropdown_"], [class^="tagsButton_"], [class*=" tagsButton_"]):hover {
     background: var(--background-gradient-higher, var(--background-surface-higher)) !important;
 }
 

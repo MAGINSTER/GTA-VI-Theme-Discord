@@ -25,6 +25,28 @@ Permanent BetterDiscord and Vencord preservation of Discord's limited-time **Vic
 - **Local Themes**:
   Download [`ViceCity-Vencord.theme.css`](./ViceCity-Vencord.theme.css) and place it into **Open Themes Folder** (`%APPDATA%\Vencord\themes`).
 
+## Customization (QuickCSS)
+
+You can tweak the theme in **BetterDiscord -> Custom CSS** or **Vencord -> Themes -> Edit QuickCSS**:
+
+- **Adjust gradient brightness / intensity** (lower = brighter & more vibrant, higher = darker, default `0.8`):
+  ```css
+  :root {
+      --vice-city-gradient-opacity: 0.7;
+  }
+  ```
+- **Keep the default Discord Home icon** (gradient only):
+  ```css
+  [data-guilds-bar-home="true"] [class*="childWrapper_"] {
+      background-image: none !important;
+  }
+  [data-guilds-bar-home="true"] [class*="childWrapper_"] > svg,
+  [data-guilds-bar-home="true"] [class*="childWrapper_"] > img {
+      opacity: 1 !important;
+      visibility: visible !important;
+  }
+  ```
+
 ## Build from Source
 
 Requires Python 3.8+:

@@ -49,16 +49,21 @@ VARIANTS: dict[str, ThemeVariant] = {
 }
 
 
+RAW_BASE_URL = "https://raw.githubusercontent.com/t1murmat/Vice-City-Theme-Preservation/main"
+THEME_VERSION = "1.1.0"
+
+
 def render_header(variant: ThemeVariant) -> str:
     """Format a BetterDiscord/Vencord-compatible JSDoc metadata block."""
     return (
         "/**\n"
         " * @name Vice City Theme Preservation\n"
         f" * @author {variant.author}\n"
-        " * @version 1.0.0\n"
+        f" * @version {THEME_VERSION}\n"
         f" * @description {variant.description}\n"
         f" * @source {REPO_URL}\n"
         f" * @website {REPO_URL}\n"
+        f" * @updateUrl {RAW_BASE_URL}/{variant.filename}\n"
         " */"
     )
 
